@@ -251,7 +251,7 @@ INDEX_HTML = r'''<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#04130e">
+  <meta name="theme-color" content="#0f0c22">
   <title>Verdant AI · GenAI Learning Outcome Predictor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,49 +260,50 @@ INDEX_HTML = r'''<!DOCTYPE html>
   <style>
 {% raw %}
 /* ==========================================================================
-   Verdant AI – green glassmorphism theme (dark + light)
+   Verdant AI – lavender glassmorphism theme (dark + light)
    ========================================================================== */
+/* Palette: lavender #C9BCEB as the main colour, with soft orchid-pink and periwinkle-blue companions */
 :root {
-  --g-50:  #ecfdf5;
-  --g-200: #a7f3d0;
-  --g-300: #6ee7b7;
-  --g-400: #34d399;
-  --g-500: #10b981;
-  --g-600: #059669;
-  --g-700: #047857;
-  --lime:  #bef264;
-  --teal:  #2dd4bf;
+  --p-50:  #f6f2ff;
+  --p-200: #e6dcf9;
+  --p-300: #d8cbf2;
+  --p-400: #C9BCEB;   /* main lavender */
+  --p-500: #b6a5e4;
+  --p-600: #9a86d8;
+  --p-700: #7a63c4;
+  --orchid: #f0c8ee;  /* soft pink-lilac */
+  --sky:    #aac6f4;  /* soft periwinkle blue */
   --radius: 24px;
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
 
 /* ---------- Dark (default) ---------- */
 [data-theme="dark"] {
-  --bg1: #03110c; --bg2: #06241a; --bg3: #0a3a2a;
-  --text: #e8fff4; --muted: rgba(209, 250, 229, .62);
+  --bg1: #0f0c22; --bg2: #1b1540; --bg3: #2a2160;
+  --text: #f2eeff; --muted: rgba(222, 213, 250, .64);
   --glass: rgba(255, 255, 255, .06);
   --glass-hi: rgba(255, 255, 255, .11);
-  --border: rgba(167, 243, 208, .16);
-  --input: rgba(2, 20, 14, .55);
+  --border: rgba(201, 188, 235, .20);
+  --input: rgba(12, 9, 30, .55);
   --shadow: 0 24px 60px rgba(0, 0, 0, .45);
-  --accent: var(--g-400);
-  --accent-text: #052e1c;
-  --blob-a: #10b981; --blob-b: #2dd4bf; --blob-c: #84cc16;
+  --accent: var(--p-400);
+  --accent-text: #241a45;
+  --blob-a: #8b6fe0; --blob-b: #7aa7f0; --blob-c: #e49ad6;
   --blob-op: .30;
 }
 
 /* ---------- Light ---------- */
 [data-theme="light"] {
-  --bg1: #f0fdf6; --bg2: #d9f8e6; --bg3: #bdf0d4;
-  --text: #06301f; --muted: rgba(6, 48, 31, .62);
-  --glass: rgba(255, 255, 255, .55);
-  --glass-hi: rgba(255, 255, 255, .8);
-  --border: rgba(5, 150, 105, .22);
-  --input: rgba(255, 255, 255, .8);
-  --shadow: 0 20px 50px rgba(5, 95, 70, .16);
-  --accent: var(--g-600);
-  --accent-text: #ffffff;
-  --blob-a: #34d399; --blob-b: #5eead4; --blob-c: #bef264;
+  --bg1: #faf7ff; --bg2: #efe8fd; --bg3: #e2d8f8;
+  --text: #2a1f4d; --muted: rgba(42, 31, 77, .64);
+  --glass: rgba(255, 255, 255, .58);
+  --glass-hi: rgba(255, 255, 255, .84);
+  --border: rgba(122, 99, 196, .24);
+  --input: rgba(255, 255, 255, .85);
+  --shadow: 0 20px 50px rgba(95, 70, 170, .16);
+  --accent: var(--p-700);
+  --accent-text: #241a45;
+  --blob-a: #c9bceb; --blob-b: #bcd2f7; --blob-c: #f3c6ee;
   --blob-op: .55;
 }
 
@@ -347,8 +348,8 @@ body {
 .brand small { color: var(--muted); font-size: .75rem; }
 .logo {
   width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 1.15rem;
-  background: linear-gradient(135deg, var(--g-400), var(--g-600)); color: #fff;
-  box-shadow: 0 8px 22px rgba(16, 185, 129, .45);
+  background: linear-gradient(135deg, var(--p-400), var(--p-600)); color: #241a45;
+  box-shadow: 0 8px 22px rgba(201, 188, 235, .45);
 }
 .icon-btn {
   width: 46px; height: 46px; border-radius: 14px; border: 1px solid var(--border); cursor: pointer;
@@ -356,7 +357,7 @@ body {
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   transition: transform .3s var(--ease), background .3s ease, box-shadow .3s ease;
 }
-.icon-btn:hover { transform: translateY(-2px) rotate(12deg); background: var(--glass-hi); box-shadow: 0 8px 22px rgba(16, 185, 129, .35); }
+.icon-btn:hover { transform: translateY(-2px) rotate(12deg); background: var(--glass-hi); box-shadow: 0 8px 22px rgba(201, 188, 235, .35); }
 [data-theme="dark"] .light-only, [data-theme="light"] .dark-only { display: none; }
 
 /* ---------- Hero ---------- */
@@ -368,11 +369,12 @@ body {
 }
 .hero h1 { font-family: "Sora", sans-serif; font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.08; letter-spacing: -.02em; margin: 18px 0 14px; }
 .grad {
-  background: linear-gradient(100deg, var(--g-500), var(--teal), var(--lime), var(--g-400));
+  background: linear-gradient(100deg, var(--p-500), var(--sky), var(--orchid), var(--p-400));
   background-size: 250% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: shine 7s linear infinite;
 }
 @keyframes shine { to { background-position: 250% center; } }
+[data-theme="light"] .grad { background-image: linear-gradient(100deg, var(--p-700), #5f86dc, #b05cc0, var(--p-700)); }
 .hero p { color: var(--muted); font-size: clamp(.95rem, 2.2vw, 1.08rem); line-height: 1.65; font-weight: 300; }
 
 /* ---------- Layout ---------- */
@@ -406,9 +408,9 @@ body {
   transition: border-color .25s ease, box-shadow .25s ease, transform .25s var(--ease), background .25s ease;
 }
 .control input::placeholder { color: var(--muted); opacity: .7; }
-.control input:hover, .control select:hover { border-color: rgba(52, 211, 153, .5); }
-.control input:focus, .control select:focus { border-color: var(--g-400); box-shadow: 0 0 0 4px rgba(52, 211, 153, .2); transform: translateY(-1px); }
-.control select option { background: #0a2a1f; color: #e8fff4; }
+.control input:hover, .control select:hover { border-color: rgba(201, 188, 235, .5); }
+.control input:focus, .control select:focus { border-color: var(--p-400); box-shadow: 0 0 0 4px rgba(201, 188, 235, .2); transform: translateY(-1px); }
+.control select option { background: #1b1540; color: #f2eeff; }
 .control select:invalid { color: var(--muted); }
 .select-wrap .chev { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); font-size: .78rem; }
 .hint { display: block; margin-top: 7px; color: var(--muted); font-size: .76rem; line-height: 1.4; }
@@ -427,16 +429,16 @@ body {
 }
 .btn.primary {
   flex: 1; color: var(--accent-text); letter-spacing: .01em;
-  background: linear-gradient(110deg, var(--g-400), var(--teal), var(--g-500), var(--lime));
+  background: linear-gradient(110deg, var(--p-400), var(--sky), var(--p-500), var(--orchid));
   background-size: 300% 100%; animation: flow 8s linear infinite;
-  box-shadow: 0 12px 30px rgba(16, 185, 129, .4);
+  box-shadow: 0 12px 30px rgba(201, 188, 235, .4);
 }
-[data-theme="light"] .btn.primary { color: #fff; }
+[data-theme="light"] .btn.primary { color: #241a45; }
 .btn.primary::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-20deg); animation: sweep 4s ease-in-out infinite; }
-.btn.primary:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(45, 212, 191, .45); }
+.btn.primary:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(170, 198, 244, .45); }
 .btn:active { transform: scale(.97); }
 .btn.ghost { color: var(--text); background: var(--glass); border: 1px solid var(--border); }
-.btn.ghost:hover { background: var(--glass-hi); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(16, 185, 129, .2); }
+.btn.ghost:hover { background: var(--glass-hi); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(201, 188, 235, .2); }
 .btn.small { padding: 10px 14px; font-size: .82rem; border-radius: 12px; }
 .btn[disabled] { opacity: .65; cursor: progress; }
 @keyframes flow { to { background-position: 300% 0; } }
@@ -448,16 +450,16 @@ body {
 .empty { text-align: center; padding: 14px 6px 6px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
 .orb {
   width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; font-size: 1.9rem; color: #fff;
-  background: radial-gradient(circle at 30% 25%, var(--g-300), var(--g-600) 70%);
-  box-shadow: 0 0 40px rgba(52, 211, 153, .55); animation: bob 4s ease-in-out infinite;
+  background: radial-gradient(circle at 30% 25%, var(--p-300), var(--p-600) 70%);
+  box-shadow: 0 0 40px rgba(201, 188, 235, .55); animation: bob 4s ease-in-out infinite;
 }
-@keyframes bob { 50% { transform: translateY(-8px); box-shadow: 0 0 60px rgba(52, 211, 153, .75); } }
+@keyframes bob { 50% { transform: translateY(-8px); box-shadow: 0 0 60px rgba(201, 188, 235, .75); } }
 
 .loader { text-align: center; padding: 18px 0 8px; }
 .rings { position: relative; width: 110px; height: 110px; margin: 0 auto 16px; display: grid; place-items: center; color: var(--accent); font-size: 1.7rem; }
-.rings span { position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--g-400); animation: spin 1.1s linear infinite; }
-.rings span:nth-child(2) { inset: 12px; border-top-color: var(--teal); animation-duration: 1.6s; animation-direction: reverse; }
-.rings span:nth-child(3) { inset: 24px; border-top-color: var(--lime); animation-duration: 2.1s; }
+.rings span { position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--p-400); animation: spin 1.1s linear infinite; }
+.rings span:nth-child(2) { inset: 12px; border-top-color: var(--sky); animation-duration: 1.6s; animation-direction: reverse; }
+.rings span:nth-child(3) { inset: 24px; border-top-color: var(--orchid); animation-duration: 2.1s; }
 .rings i { animation: pulse 1.4s ease-in-out infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pulse { 50% { transform: scale(1.2); opacity: .7; } }
@@ -471,25 +473,36 @@ body {
 .donut { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
 .donut circle { fill: none; stroke-width: 9; stroke-linecap: round; }
 .donut .track { stroke: var(--border); }
-.donut .value { stroke: var(--class-color, var(--accent)); stroke-dasharray: 326.7; stroke-dashoffset: 326.7; transition: stroke-dashoffset 1.3s var(--ease), stroke .4s; filter: drop-shadow(0 0 8px rgba(52, 211, 153, .7)); }
+.donut .value { stroke: var(--class-color, var(--accent)); stroke-dasharray: 326.7; stroke-dashoffset: 326.7; transition: stroke-dashoffset 1.3s var(--ease), stroke .4s; filter: drop-shadow(0 0 8px rgba(201, 188, 235, .7)); }
 .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; }
 .label-sm { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .donut-center strong { font-family: "Sora", sans-serif; font-size: clamp(1.6rem, 5vw, 2.1rem); }
 .conf { font-size: .82rem; color: var(--muted); }
 .conf b { color: var(--accent); font-size: 1rem; }
 
+/* "Burnout level" sentence shown under the chart */
+.verdict {
+  display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 22px; padding: 13px 16px; border-radius: 16px;
+  text-align: center; font-size: .95rem; line-height: 1.45; font-weight: 500;
+  background: var(--glass-hi); border: 1px solid var(--class-color, var(--accent));
+  box-shadow: 0 0 26px -8px var(--class-color, var(--accent));
+}
+.verdict i { color: var(--class-color, var(--accent)); font-size: 1.15rem; flex: none; }
+.verdict b { color: var(--class-color, var(--accent)); font-weight: 700; }
+[data-theme="light"] .verdict i, [data-theme="light"] .verdict b { color: var(--accent); }
+
 .probs { display: grid; gap: 14px; }
 .prob-top { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: 6px; }
 .prob-top b { font-variant-numeric: tabular-nums; }
 .bar { height: 10px; border-radius: 99px; background: var(--border); overflow: hidden; }
-.bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--g-500), var(--teal)); transition: width 1.1s var(--ease); box-shadow: 0 0 12px rgba(52, 211, 153, .6); }
-.prob.leading .bar i { background: linear-gradient(90deg, var(--lime), var(--g-400)); }
+.bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--p-500), var(--sky)); transition: width 1.1s var(--ease); box-shadow: 0 0 12px rgba(201, 188, 235, .6); }
+.prob.leading .bar i { background: linear-gradient(90deg, var(--orchid), var(--p-400)); }
 .prob.leading .prob-top { font-weight: 600; color: var(--accent); }
 
-/* Class colours – all kept in the green family */
-.cls-High   { --class-color: #10b981; }
-.cls-Medium { --class-color: #a3e635; }
-.cls-Low    { --class-color: #2dd4bf; }
+/* Class colours – soft pastel shades (pink = High, lavender = Medium, sky blue = Low) */
+.cls-High   { --class-color: #f2a5d0; }
+.cls-Medium { --class-color: #C9BCEB; }
+.cls-Low    { --class-color: #a8d5f2; }
 
 /* ---------- History ---------- */
 .history { list-style: none; display: grid; gap: 10px; max-height: 300px; overflow-y: auto; padding-right: 4px; }
@@ -497,7 +510,7 @@ body {
   display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px;
   background: var(--glass); border: 1px solid var(--border); animation: slideIn .5s var(--ease) both;
 }
-.history .dot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: .8rem; color: #052e1c; background: var(--class-color, var(--g-400)); font-weight: 700; }
+.history .dot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: .8rem; color: #241a45; background: var(--class-color, var(--p-400)); font-weight: 700; }
 .history strong { display: block; font-size: .92rem; }
 .history small { color: var(--muted); font-size: .74rem; }
 .history .pct { font-weight: 600; font-size: .85rem; color: var(--accent); }
@@ -513,11 +526,11 @@ body {
   backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow);
   animation: toastIn .5s var(--ease) both;
 }
-[data-theme="dark"] .toast { background: rgba(6, 36, 26, .85); }
+[data-theme="dark"] .toast { background: rgba(24, 18, 52, .92); }
 .toast i { margin-top: 2px; font-size: 1.05rem; }
-.toast.success { border-left: 4px solid var(--g-400); } .toast.success i { color: var(--g-400); }
+.toast.success { border-left: 4px solid var(--p-400); } .toast.success i { color: var(--p-400); }
 .toast.error { border-left: 4px solid #fb7185; } .toast.error i { color: #fb7185; }
-.toast.info { border-left: 4px solid var(--teal); } .toast.info i { color: var(--teal); }
+.toast.info { border-left: 4px solid var(--sky); } .toast.info i { color: var(--sky); }
 .toast.out { animation: toastOut .35s ease forwards; }
 @keyframes toastIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
 @keyframes toastOut { to { opacity: 0; transform: translateX(40px); } }
@@ -657,6 +670,11 @@ footer { text-align: center; margin-top: 36px; color: var(--muted); font-size: .
               </div>
             </div>
 
+            <div class="verdict" id="verdict">
+              <i id="verdictIcon" class="fa-solid fa-battery-half"></i>
+              <span id="verdictText"></span>
+            </div>
+
             {% if has_proba %}
             <div class="probs" id="probs">
               {% for c in classes %}
@@ -721,6 +739,7 @@ footer { text-align: center; margin-top: 36px; color: var(--muted); font-size: .
   const resultBox = $("result");
   const HISTORY_KEY = "predictionHistory";
   const CIRCUMFERENCE = 2 * Math.PI * 52;   // matches r="52" in the SVG
+  const VERDICT_ICONS = { High: "fa-fire", Medium: "fa-battery-half", Low: "fa-battery-full" };
 
   /* ------------------------------ Theme ------------------------------ */
   $("themeToggle").addEventListener("click", () => {
@@ -829,6 +848,15 @@ footer { text-align: center; margin-top: 36px; color: var(--muted); font-size: .
     hasLast = true;
     resultBox.className = `result cls-${prediction}`;
     $("predLabel").textContent = prediction;
+
+    // "This student's burnout level is predicted to be <Level>."
+    const vt = $("verdictText");
+    vt.textContent = "This student's burnout level is predicted to be ";
+    const level = document.createElement("b");
+    level.textContent = prediction;
+    vt.appendChild(level);
+    vt.appendChild(document.createTextNode("."));
+    $("verdictIcon").className = "fa-solid " + (VERDICT_ICONS[prediction] || "fa-gauge-high");
     show("result");
 
     // Only show confidence / probability charts if the model really returned them.
