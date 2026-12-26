@@ -1,4 +1,4 @@
-# 🎓 Verdant AI — Student Burnout & Stress Prediction
+# Verdant AI — Student well-being prediction using Logistic Regression.
 
 A Machine Learning web application that analyzes students' academic habits, study patterns, AI usage, and other factors to predict outcomes related to student well-being.
 
