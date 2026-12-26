@@ -1,4 +1,4 @@
-# 🎓 Student Burnout & Stress Prediction
+# 🎓 Verdant AI — Student Burnout & Stress Prediction
 
 A Machine Learning web application that analyzes students' academic habits, study patterns, AI usage, and other factors to predict outcomes related to student well-being.
 
@@ -38,7 +38,15 @@ Built using the **Logistic Regression** algorithm to classify predictions into H
 - `requirements.txt` – Required libraries
 
 ## 🌐 Live Demo
-https://logisticproject-5.onrender.com/
+[Try Verdant AI](https://logisticproject-5.onrender.com/)
+
+## Model and evaluation
+
+The application loads a scikit-learn LogisticRegression classifier with 12 numeric features and three output labels: High, Medium and Low. Categorical input encoding is handled by the application.
+
+**Important limitation:** the code falls back to placeholder mappings unless the original training category maps are supplied using `categories.json`. These mappings must match the training encodings for valid predictions. The exact target definition and held-out metrics should also be documented from the training notebook.
+
+This is a learning prototype, not an assessment of a student's mental health.
 
 ## 👩‍💻 Author
 **Akanksha Aher**
