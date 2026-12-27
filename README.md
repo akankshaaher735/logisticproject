@@ -4,6 +4,10 @@ A Machine Learning web application that analyzes students' academic habits, stud
 
 Built using the **Logistic Regression** algorithm to classify predictions into High, Medium, and Low categories.
 
+## Application Preview
+
+![Live application interface](assets/application-preview.jpg)
+
 ## ✨ Features
 - 12 student-related input features.
 - Predicts High, Medium, or Low outcomes.
